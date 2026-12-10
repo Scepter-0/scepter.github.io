@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b3b">
+<meta name="description" content="Sc3pter: projects and what I'm currently learning.">
+<title>Sc3pter</title>
+<style>
+  :root {
+    --void: #05051a;
+    --deep: #0b0b3b;
+    --bar: #1a1aa8;
+    --edge: #3d3dff;
+    --glow: #6a5cff;
+    --pink: #ff3fa4;
+    --cyan: #5ff6ff;
+    --text: #e8e8ff;
+    --muted: #a8a8e8;
+    --card: #c9c9d6;
+    --cardbar: #0c0c8a;
+    --mono: "Lucida Console", "Courier New", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--void); }
+  body {
+    margin: 0; color: var(--text); font: 15px/1.6 var(--mono);
+    min-height: 100vh;
+    background:
+      radial-gradient(1px 1px at 12% 18%, #fff 60%, transparent 61%),
+      radial-gradient(1px 1px at 78% 9%, #fff 60%, transparent 61%),
+      radial-gradient(1.5px 1.5px at 44% 72%, #c9c4ff 60%, transparent 61%),
+      radial-gradient(1px 1px at 91% 64%, #fff 60%, transparent 61%),
+      radial-gradient(1px 1px at 6% 88%, #fff 60%, transparent 61%),
+      radial-gradient(1.5px 1.5px at 63% 38%, #b3f9ff 60%, transparent 61%),
+      linear-gradient(rgba(80,70,255,.18) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, rgba(80,70,255,.18) 1px, transparent 1px) 0 0 / 32px 32px,
+      radial-gradient(ellipse at 50% 0%, #1d1a7a 0%, var(--deep) 45%, var(--void) 100%);
+    background-attachment: fixed;
+  }
+  /* CRT scanlines */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 10;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+  }
+  a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: #fff; background: var(--pink); text-decoration: none; }
+
+  .site { max-width: 1180px; margin: 0 auto; padding: 18px 14px 40px; }
+
+  /* 90s panel */
+  .panel {
+    background: rgba(12,12,70,.92);
+    border: 3px solid var(--edge);
+    box-shadow: 0 0 0 2px #000, 0 0 18px rgba(106,92,255,.55), inset 0 0 0 2px #000;
+  }
+  .bar {
+    background: linear-gradient(180deg, var(--bar), #0d0d7a);
+    color: #fff; font-size: 12px; letter-spacing: .06em; padding: 5px 10px;
+    border-bottom: 2px solid #000;
+  }
+  .body { padding: 12px 14px; }
+
+  /* banner */
+  .banner { margin-bottom: 18px; }
+  .banner .art {
+    height: 110px; overflow: hidden;
+    background:
+      repeating-linear-gradient(45deg, rgba(95,246,255,.10) 0 2px, transparent 2px 14px),
+      repeating-linear-gradient(-45deg, rgba(255,63,164,.10) 0 2px, transparent 2px 14px),
+      linear-gradient(180deg, #2a1fd1, #12107a 60%, #0a0a40);
+    border-bottom: 2px solid #000;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .banner .art pre {
+    margin: 0; color: var(--cyan); font-size: 11px; line-height: 1.05;
+    text-shadow: 0 0 6px var(--cyan), 0 0 14px var(--glow);
+  }
+  .banner .logo { width: 84px; height: 84px; margin-right: 22px; border-radius: 18px; box-shadow: 0 0 0 2px #000, 0 0 16px var(--glow); }
+  .card .cardlogo { width: 96px; height: 96px; border-radius: 20px; }
+  .marquee { overflow: hidden; white-space: nowrap; background: #07073a; padding: 6px 0; }
+  .marquee span {
+    display: inline-block; padding-left: 100%; color: #fff; font-size: 13px; letter-spacing: .08em;
+    animation: scroll 28s linear infinite;
+  }
+  .marquee b { color: var(--pink); font-weight: normal; margin: 0 18px; }
+  @keyframes scroll { to { transform: translateX(-100%); } }
+
+  /* layout */
+  .cols { display: grid; grid-template-columns: 230px 1fr 230px; gap: 18px; align-items: start; }
+  .stack { display: grid; gap: 18px; }
+
+  /* left */
+  .ascii {
+    margin: 0; color: var(--cyan); font-size: 10.5px; line-height: 1.1;
+    text-shadow: 0 0 5px rgba(95,246,255,.7); max-width: 100%; overflow-wrap: anywhere;
+  }
+  .small { font-size: 12px; color: var(--muted); }
+
+  /* centre */
+  h1, h2 {
+    color: var(--pink); font-weight: normal; letter-spacing: .02em;
+    text-shadow: 2px 2px 0 #4a0030, 0 0 12px rgba(255,63,164,.6);
+  }
+  h1 { font-size: clamp(30px, 5vw, 46px); margin: 6px 0 12px; }
+  h2 { font-size: 28px; margin: 26px 0 12px; }
+  .main p { margin: 0 0 12px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card); color: #111; border: 3px solid;
+    border-color: #fff #555 #555 #fff; box-shadow: 0 0 0 2px #000;
+    display: flex; flex-direction: column;
+  }
+  .card .t { background: var(--cardbar); color: #fff; font-size: 13px; font-weight: bold; padding: 3px 8px; }
+  .card .screen {
+    margin: 8px; min-height: 120px; height: auto; background: #0a0a2e; border: 2px solid; border-color: #555 #fff #fff #555;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    color: var(--cyan); font-size: 20px; letter-spacing: .1em; text-shadow: 0 0 8px var(--cyan);
+  }
+  .card .screen.pink { color: var(--pink); text-shadow: 0 0 8px var(--pink); }
+  .card .screen.blue { color: #6fa3ff; text-shadow: 0 0 8px #367bf0; }
+  .card .d { padding: 0 10px 6px; font-size: 13px; line-height: 1.45; margin: 0; }
+  .card .tags { padding: 0 10px 10px; margin-top: auto; font-size: 11.5px; color: #0c0c8a; }
+
+  /* right */
+  .dir ul, .log ul { list-style: none; margin: 0; padding: 0; }
+  .dir li { border-bottom: 1px solid #3434a8; }
+  .dir li:last-child { border-bottom: 0; }
+  .dir a { display: block; padding: 6px 4px; text-decoration: none; color: var(--pink); font-size: 14px; }
+  .dir a::before { content: "\25A0"; color: var(--cyan); font-size: 10px; margin-right: 10px; }
+  .dir a:hover { color: #fff; }
+  .status dl { margin: 0; }
+  .status dt { color: #fff; font-size: 12px; margin-top: 8px; }
+  .status dt:first-child { margin-top: 0; }
+  .status dt::before { content: "> "; color: var(--pink); }
+  .status dd { margin: 0 0 0 16px; font-size: 12.5px; color: var(--cyan); }
+  .log li { font-size: 12px; padding: 7px 0; border-bottom: 1px dashed #3a3aa8; }
+  .log li:last-child { border-bottom: 0; }
+  .blink { animation: blink 1.1s steps(1) infinite; color: var(--pink); }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  footer { margin-top: 22px; text-align: center; font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 960px) {
+    .cols { grid-template-columns: 1fr; }
+    .left { order: 2; } .main { order: 1; } .right { order: 3; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee span { animation: none; padding-left: 12px; }
+    .blink { animation: none; }
+  }
+
+  /* refinements */
+  html { scroll-behavior: smooth; }
+  [id] { scroll-margin-top: 16px; }
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 20; background: var(--pink); color: #fff; padding: 6px 12px; }
+  .skip:focus { left: 8px; }
+  a:focus-visible { outline: 2px dashed var(--cyan); outline-offset: 3px; }
+  .banner .art { flex-wrap: nowrap; padding: 0 12px; }
+  .banner .art pre { font-size: clamp(4px, 1.1vw, 11px); }
+  img { max-width: 100%; height: auto; }
+  @media (max-width: 600px) {
+    .site { padding: 10px 8px 28px; }
+    .banner .art { height: 84px; }
+    .banner .logo { width: 56px; height: 56px; margin-right: 12px; border-radius: 12px; }
+    h2 { font-size: 22px; }
+    body { font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<div class="site">
+
+  <header class="panel banner">
+    <div class="bar">Sc3pter Projects</div>
+    <div class="art">
+      <img class="logo" src="assets/capri.png" alt="Capri logo" width="84" height="84">
+<pre aria-hidden="true">
+███████  ██████ ██████  ██████  ████████ ███████ ██████
+██      ██           ██ ██   ██    ██    ██      ██   ██
+███████ ██       █████  ██████     ██    █████   ██████
+     ██ ██           ██ ██         ██    ██      ██   ██
+███████  ██████ ██████  ██         ██    ███████ ██   ██
+</pre>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <span>Capri <b>*</b> Sc3pter <b>*</b> Capri <b>*</b> Sc3pter <b>*</b> Capri <b>*</b> Sc3pter <b>*</b> Capri <b>*</b> Sc3pter</span>
+    </div>
+  </header>
+
+  <div class="cols">
+
+    <aside class="left stack">
+      <section class="panel">
+        <div class="bar">Welcome to my page.</div>
+        <div class="body">
+<p>This is where I keep my projects.</p>
+          <p class="small">&gt; 2 projects<br>&gt; 1 thing I'm learning</p>
+          <p class="small">Plain HTML + CSS.<br>No trackers. No cookies.</p>
+        </div>
+      </section>
+    </aside>
+
+    <main class="main panel" id="about">
+      <div class="body">
+        <h1>Hi, I'm Sc3pter.</h1>
+        <p>I'm an aspiring red team penetration tester, interested in using AI tools to strengthen companies' cybersecurity and make security work more efficient.</p>
+        <p>I've built tools that run on local AI models to make daily life easier, along with a <a href="#projects">cybersecurity mode</a> that pairs AI with security tools to take OSINT further.</p>
+
+        <h2 id="projects">Sc3pter Projects</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="t">Capri</div>
+            <div class="screen"><img class="cardlogo" src="assets/capri.png" alt="Capri logo" width="96" height="96"></div>
+            <p class="d">A lightweight voice desktop assistant for Windows, built to use as little power as possible. Music, Discord, timers, opening apps, plus optional chess and a study helper.</p>
+            <div class="tags">Python / Voice / Discord bot / Low power</div>
+          </article>
+          <article class="card">
+            <div class="t">Capri Cybersecurity</div>
+            <div class="screen pink">CAPRI<br>CYBER</div>
+            <p class="d">Capri's security side for professionals. OSINT from public sources, module-based Windows hardening with a score, and a red team / ethical hacking mode for authorised labs.</p>
+            <div class="tags">OSINT / Hardening / Nmap / Red team</div>
+          </article>
+        </div>
+
+        <h2 id="learning">What I'm Currently Learning</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="t">Kali Linux</div>
+            <div class="screen blue">KALI LINUX</div>
+            <p class="d">Learning the Linux terminal and core pentesting tools in a home lab and on practice platforms.</p>
+            <div class="tags">Terminal / Nmap / Networking / Labs</div>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <aside class="right stack">
+      <nav class="panel dir">
+        <div class="bar">Directory</div>
+        <div class="body">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#learning">Learning</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <section class="panel status">
+        <div class="bar">Status</div>
+        <div class="body">
+          <dl>
+            <dt>Currently building</dt>
+            <dd>Capri</dd>
+            <dt>Currently learning</dt>
+            <dd>Kali Linux</dd>
+            <dt>System</dt>
+            <dd>Online<span class="blink">_</span></dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="panel log">
+        <div class="bar">Changelog</div>
+        <div class="body">
+          <ul>
+            <li>Capri Cybersecurity: Red team mode</li>
+            <li>Capri: Ethical hacking Learn page</li>
+            <li>Started learning Kali Linux</li>
+            <li>Page launched</li>
+          </ul>
+        </div>
+      </section>
+    </aside>
+
+  </div>
+
+  <footer>Capri // Capri Cybersecurity</footer>
+</div>
+</body>
+</html>
+
+</html>
